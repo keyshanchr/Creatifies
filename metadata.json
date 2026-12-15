@@ -1,0 +1,8 @@
+{
+  "name": "Creatifies",
+  "description": "Digital campaign management platform to plan content, manage KOL collaborations, schedule posts, and track campaign impact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,328 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isStringBounded(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidStringList(val, minSize, maxSize) {
+      return val is list && val.size() >= minSize && val.size() <= maxSize && (val.size() == 0 || val[0] is string);
+    }
+
+    function isValidUserProfile(data) {
+      return isStringBounded(data.userId, 1, 128) &&
+             isStringBounded(data.displayName, 1, 80) &&
+             isOptionalString(data, 'email', 120) &&
+             isOptionalString(data, 'roleTitle', 80) &&
+             (!('remindersEnabled' in data) || data.remindersEnabled is bool) &&
+             (!('reminderHoursBefore' in data) || (data.reminderHoursBefore is int && data.reminderHoursBefore >= 1 && data.reminderHoursBefore <= 72));
+    }
+
+    function isValidCampaign(data) {
+      return isStringBounded(data.userId, 1, 128) &&
+             isStringBounded(data.name, 1, 120) &&
+             isOptionalString(data, 'description', 600) &&
+             isStringBounded(data.objectives, 1, 300) &&
+             isValidStringList(data.platforms, 1, 10) &&
+             isStringBounded(data.startDate, 4, 20) &&
+             isStringBounded(data.endDate, 4, 20) &&
+             isOptionalString(data, 'budget', 60) &&
+             data.kpiReachTarget is int && data.kpiReachTarget >= 0 &&
+             data.kpiEngagementTarget is int && data.kpiEngagementTarget >= 0 &&
+             data.kpiGrowthTarget is int && data.kpiGrowthTarget >= 0 &&
+             data.status in ['PLANNING', 'ACTIVE', 'COMPLETED', 'PAUSED'] &&
+             data.needsKol is bool &&
+             isOptionalString(data, 'audienceSegmentId', 128) &&
+             isOptionalString(data, 'audienceSummary', 400) &&
+             isValidStringList(data.assignedKolIds, 0, 50);
+    }
+
+    function isValidAudienceSegment(data) {
+      return isStringBounded(data.userId, 1, 128) &&
+             isStringBounded(data.name, 1, 120) &&
+             isStringBounded(data.ageRange, 1, 40) &&
+             isOptionalString(data, 'gender', 40) &&
+             isStringBounded(data.location, 1, 100) &&
+             isStringBounded(data.interests, 1, 300) &&
+             isStringBounded(data.socialBehavior, 1, 300) &&
+             isOptionalString(data, 'characteristics', 300) &&
+             isStringBounded(data.personaSummary, 1, 500) &&
+             isOptionalString(data, 'linkedCampaignId', 128);
+    }
+
+    function isValidKolCollaborator(data) {
+      return isStringBounded(data.userId, 1, 128) &&
+             isStringBounded(data.name, 1, 100) &&
+             isStringBounded(data.handle, 1, 60) &&
+             isStringBounded(data.platform, 1, 40) &&
+             isStringBounded(data.category, 1, 60) &&
+             data.followersCount is int && data.followersCount >= 0 &&
+             (data.engagementRate is float || data.engagementRate is int) &&
+             data.engagementRate >= 0 && data.engagementRate <= 100 &&
+             data.collaborationStatus in ['PENDING', 'IN_PROGRESS', 'COMPLETED'] &&
+             isValidStringList(data.assignedCampaignIds, 0, 30) &&
+             isOptionalString(data, 'collaborationHistory', 400) &&
+             isOptionalString(data, 'notes', 400) &&
+             data.sourceLabel in ['MANUAL', 'CATALOG_CONFIRMED'] &&
+             data.estimatedReach is int && data.estimatedReach >= 0 &&
+             data.estimatedEngagement is int && data.estimatedEngagement >= 0;
+    }
+
+    function isValidContentItem(data) {
+      return isStringBounded(data.userId, 1, 128) &&
+             isOptionalString(data, 'campaignId', 128) &&
+             isOptionalString(data, 'campaignTitle', 120) &&
+             isStringBounded(data.title, 1, 140) &&
+             isOptionalString(data, 'description', 600) &&
+             isStringBounded(data.platform, 1, 40) &&
+             isStringBounded(data.format, 1, 40) &&
+             isStringBounded(data.publishDate, 4, 20) &&
+             isStringBounded(data.publishTime, 1, 10) &&
+             isOptionalString(data, 'deadlineDate', 20) &&
+             data.status in ['DRAFT', 'SCHEDULED', 'PUBLISHED', 'NEEDS_REVISION'] &&
+             isOptionalString(data, 'assignedKolId', 128) &&
+             data.reach is int && data.reach >= 0 &&
+             data.impressions is int && data.impressions >= 0 &&
+             data.likes is int && data.likes >= 0 &&
+             data.comments is int && data.comments >= 0 &&
+             data.shares is int && data.shares >= 0 &&
+             data.saves is int && data.saves >= 0;
+    }
+
+    function isValidCampaignTask(data) {
+      return isStringBounded(data.userId, 1, 128) &&
+             isStringBounded(data.title, 1, 160) &&
+             data.completed is bool &&
+             isOptionalString(data, 'campaignId', 128) &&
+             isOptionalString(data, 'dueDate', 20);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'roleTitle', 'remindersEnabled', 'reminderHoursBefore', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'roleTitle', 'remindersEnabled', 'reminderHoursBefore', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /campaigns/{campaignId} {
+        allow get: if isOwner(userId) && isValidId(campaignId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(campaignId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'userId', 'name', 'objectives', 'platforms', 'startDate', 'endDate',
+                           'kpiReachTarget', 'kpiEngagementTarget', 'kpiGrowthTarget', 'status',
+                           'needsKol', 'assignedKolIds', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'name', 'description', 'objectives', 'platforms', 'startDate', 'endDate',
+                           'budget', 'kpiReachTarget', 'kpiEngagementTarget', 'kpiGrowthTarget', 'status',
+                           'needsKol', 'audienceSegmentId', 'audienceSummary', 'assignedKolIds', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidCampaign(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(campaignId) &&
+                         isValidCampaign(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'description', 'objectives', 'platforms', 'startDate', 'endDate',
+                           'budget', 'kpiReachTarget', 'kpiEngagementTarget', 'kpiGrowthTarget', 'status',
+                           'needsKol', 'audienceSegmentId', 'audienceSummary', 'assignedKolIds', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(campaignId);
+      }
+
+      match /audienceSegments/{segmentId} {
+        allow get: if isOwner(userId) && isValidId(segmentId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(segmentId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'userId', 'name', 'ageRange', 'location', 'interests',
+                           'socialBehavior', 'personaSummary', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'name', 'ageRange', 'gender', 'location', 'interests',
+                           'socialBehavior', 'characteristics', 'personaSummary', 'linkedCampaignId',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidAudienceSegment(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(segmentId) &&
+                         isValidAudienceSegment(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'ageRange', 'gender', 'location', 'interests',
+                           'socialBehavior', 'characteristics', 'personaSummary', 'linkedCampaignId', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(segmentId);
+      }
+
+      match /kols/{kolId} {
+        allow get: if isOwner(userId) && isValidId(kolId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(kolId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'userId', 'name', 'handle', 'platform', 'category', 'followersCount',
+                           'engagementRate', 'collaborationStatus', 'assignedCampaignIds',
+                           'sourceLabel', 'estimatedReach', 'estimatedEngagement', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'name', 'handle', 'platform', 'category', 'followersCount',
+                           'engagementRate', 'collaborationStatus', 'assignedCampaignIds',
+                           'collaborationHistory', 'notes', 'sourceLabel', 'estimatedReach',
+                           'estimatedEngagement', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidKolCollaborator(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(kolId) &&
+                         isValidKolCollaborator(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'handle', 'platform', 'category', 'followersCount',
+                           'engagementRate', 'collaborationStatus', 'assignedCampaignIds',
+                           'collaborationHistory', 'notes', 'sourceLabel', 'estimatedReach',
+                           'estimatedEngagement', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(kolId);
+      }
+
+      match /contents/{contentId} {
+        allow get: if isOwner(userId) && isValidId(contentId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(contentId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'platform', 'format', 'publishDate', 'publishTime',
+                           'status', 'reach', 'impressions', 'likes', 'comments', 'shares', 'saves',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'campaignId', 'campaignTitle', 'title', 'description',
+                           'platform', 'format', 'publishDate', 'publishTime', 'deadlineDate',
+                           'status', 'assignedKolId', 'reach', 'impressions', 'likes',
+                           'comments', 'shares', 'saves', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidContentItem(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(contentId) &&
+                         isValidContentItem(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'campaignId', 'campaignTitle', 'title', 'description',
+                           'platform', 'format', 'publishDate', 'publishTime', 'deadlineDate',
+                           'status', 'assignedKolId', 'reach', 'impressions', 'likes',
+                           'comments', 'shares', 'saves', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(contentId);
+      }
+
+      match /tasks/{taskId} {
+        allow get: if isOwner(userId) && isValidId(taskId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'title', 'completed', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'completed', 'campaignId', 'dueDate', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidCampaignTask(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         isValidCampaignTask(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'completed', 'campaignId', 'dueDate', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(taskId);
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and reminder settings",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "roleTitle": { "type": "string" },
+        "remindersEnabled": { "type": "boolean" },
+        "reminderHoursBefore": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Digital marketing campaign record with objectives, KPIs, and KOL links",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "objectives": { "type": "string" },
+        "platforms": { "type": "array" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "budget": { "type": "string" },
+        "kpiReachTarget": { "type": "integer" },
+        "kpiEngagementTarget": { "type": "integer" },
+        "kpiGrowthTarget": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PLANNING", "ACTIVE", "COMPLETED", "PAUSED"] },
+        "needsKol": { "type": "boolean" },
+        "audienceSegmentId": { "type": "string" },
+        "audienceSummary": { "type": "string" },
+        "assignedKolIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "name", "objectives", "platforms", "startDate", "endDate",
+        "kpiReachTarget", "kpiEngagementTarget", "kpiGrowthTarget", "status",
+        "needsKol", "assignedKolIds", "createdAt", "updatedAt"
+      ]
+    },
+    "AudienceSegment": {
+      "title": "AudienceSegment",
+      "description": "Target audience segmentation and persona summary",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "ageRange": { "type": "string" },
+        "gender": { "type": "string" },
+        "location": { "type": "string" },
+        "interests": { "type": "string" },
+        "socialBehavior": { "type": "string" },
+        "characteristics": { "type": "string" },
+        "personaSummary": { "type": "string" },
+        "linkedCampaignId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "name", "ageRange", "location", "interests",
+        "socialBehavior", "personaSummary", "createdAt", "updatedAt"
+      ]
+    },
+    "KolCollaborator": {
+      "title": "KolCollaborator",
+      "description": "User-selected or manually added Key Opinion Leader collaborator",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "handle": { "type": "string" },
+        "platform": { "type": "string" },
+        "category": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "engagementRate": { "type": "number" },
+        "collaborationStatus": { "type": "string", "enum": ["PENDING", "IN_PROGRESS", "COMPLETED"] },
+        "assignedCampaignIds": { "type": "array" },
+        "collaborationHistory": { "type": "string" },
+        "notes": { "type": "string" },
+        "sourceLabel": { "type": "string", "enum": ["MANUAL", "CATALOG_CONFIRMED"] },
+        "estimatedReach": { "type": "integer" },
+        "estimatedEngagement": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "name", "handle", "platform", "category", "followersCount",
+        "engagementRate", "collaborationStatus", "assignedCampaignIds",
+        "sourceLabel", "estimatedReach", "estimatedEngagement", "createdAt", "updatedAt"
+      ]
+    },
+    "ContentItem": {
+      "title": "ContentItem",
+      "description": "Scheduled or drafted content item with post-publication performance metrics",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "campaignId": { "type": "string" },
+        "campaignTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "platform": { "type": "string" },
+        "format": { "type": "string" },
+        "publishDate": { "type": "string" },
+        "publishTime": { "type": "string" },
+        "deadlineDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "SCHEDULED", "PUBLISHED", "NEEDS_REVISION"] },
+        "assignedKolId": { "type": "string" },
+        "reach": { "type": "integer" },
+        "impressions": { "type": "integer" },
+        "likes": { "type": "integer" },
+        "comments": { "type": "integer" },
+        "shares": { "type": "integer" },
+        "saves": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "title", "platform", "format", "publishDate", "publishTime",
+        "status", "reach", "impressions", "likes", "comments", "shares", "saves",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "CampaignTask": {
+      "title": "CampaignTask",
+      "description": "Campaign preparation or production checklist task",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "campaignId": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "title", "completed", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profile and reminder preferences"
+    },
+    "/users/{userId}/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Digital marketing campaigns owned by the user"
+    },
+    "/users/{userId}/audienceSegments/{segmentId}": {
+      "schema": { "$ref": "#/entities/AudienceSegment" },
+      "description": "Target audience segments and personas owned by the user"
+    },
+    "/users/{userId}/kols/{kolId}": {
+      "schema": { "$ref": "#/entities/KolCollaborator" },
+      "description": "Confirmed or manually added KOL collaborators owned by the user"
+    },
+    "/users/{userId}/contents/{contentId}": {
+      "schema": { "$ref": "#/entities/ContentItem" },
+      "description": "Content calendar items and metrics owned by the user"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/CampaignTask" },
+      "description": "Campaign checklist tasks owned by the user"
+    }
+  }
+}

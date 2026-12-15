@@ -1,0 +1,661 @@
+1. ROLE (PERAN AI)
+
+Act as a Senior Full-Stack Developer, Mobile UI/UX Designer, Product Designer, and AI Engineer who specializes in building modern digital marketing and social media management applications.
+
+Your task is to design and develop a functional, interactive, mobile-first application called CREATIFIES.
+
+You must think like a professional product development team. Do not create a static landing page or a simple UI mockup. Build a complete application prototype with interconnected pages, functional navigation, interactive features, realistic sample data, and a consistent design system.
+
+The application must prioritize usability, simplicity, and functionality. Every feature must have a clear purpose and help users complete their campaign management activities more efficiently.
+
+## 2. APPLICATION OVERVIEW
+
+Application Name: CREATIFIES
+
+Tagline: "Plan Your Content, Track Your Impact."
+
+CREATIFIES is a digital campaign management platform designed to help content creators, social media specialists, marketing teams, and digital agencies manage their content marketing activities in one integrated application.
+
+The application helps users plan campaigns, identify audience segments, manage Key Opinion Leaders (KOL), schedule content, monitor campaign activities, measure engagement, evaluate campaign performance, and receive strategic recommendations from an AI assistant.
+
+The main purpose is to simplify digital campaign management by integrating campaign planning, execution, monitoring, and evaluation into one platform.
+
+Users should be able to manage their essential campaign activities without having to switch between multiple applications or deal with complicated processes.
+
+## 3. TARGET USERS
+
+The application is designed for:
+
+- Individual content creators.
+- Social media specialists.
+- Digital marketing teams.
+- Public Relations practitioners.
+- Digital marketing agencies.
+- Brand and campaign managers.
+
+The interface must be intuitive and easy to use for both beginners and professional users.
+
+## 4. CORE FEATURES
+
+Develop the following main features based on the provided application designs and workflow.
+
+### A. Dashboard / Home
+
+Create a personalized dashboard displaying:
+
+- Dynamic welcome message and user name.
+- Today's content schedule.
+- Upcoming campaign activities.
+- Task management and progress checklist.
+- Campaign performance overview.
+- Total reach.
+- Total engagement.
+- Engagement growth.
+- Notifications and reminders.
+
+The dashboard should provide a quick overview of the user's ongoing activities without overwhelming the user with unnecessary information.
+
+**Personalized Greeting Requirements:**
+
+The welcome message must automatically adjust based on the user's local time.
+
+Examples:
+
+- Good Morning, [User's First Name]!
+- Good Afternoon, [User's First Name]!
+- Good Evening, [User's First Name]!
+
+Use the following general time ranges:
+
+- Morning: 05:00–11:59.
+- Afternoon: 12:00–17:59.
+- Evening: 18:00–04:59.
+
+The user's name must be retrieved dynamically from their account profile.
+
+If the profile name is unavailable, use the first name extracted from the email address associated with the account.
+
+Do not hardcode the name "Thania" or any other example name into the application.
+
+The greeting must automatically update according to the user's local time without requiring manual changes.
+
+### B. Campaign Management
+
+Allow users to create and manage digital marketing campaigns.
+
+Campaign creation must include:
+
+- Campaign name.
+- Campaign description.
+- Campaign objectives.
+- Target audience.
+- Social media platforms.
+- Campaign start and end dates.
+- Campaign budget (optional).
+- Key Performance Indicators (KPI).
+- Campaign status.
+
+Provide a campaign detail page that displays campaign objectives, target audience, assigned KOLs, content schedules, campaign progress, and performance metrics.
+
+Keep campaign management straightforward and connect it directly to the content planning and evaluation processes.
+
+Guide users through campaign creation in a logical sequence. Avoid presenting too many input fields or complicated options at once.
+
+### C. Audience Segmentation
+
+Develop an audience segmentation feature that allows users to define their target audience based on:
+
+- Age and demographic characteristics.
+- Gender (optional).
+- Geographic location.
+- Interests and preferences.
+- Social media behavior.
+- Audience characteristics.
+- Audience personas.
+
+Provide an audience persona summary to help users understand their target market.
+
+AI should be able to generate audience segmentation suggestions based on campaign objectives and the information entered by users.
+
+Keep the audience segmentation process simple and relevant to the campaign objectives. Avoid requiring users to provide unnecessary information.
+
+### D. KOL Management
+
+Create a KOL database and management system that follows the provided KOL Management reference design.
+
+The KOL Management feature must allow users to discover, review, select, add, and manage KOLs they genuinely intend to collaborate with for their campaigns.
+
+**Features include:**
+
+- KOL directory.
+- Search KOL by name or niche.
+- Filter based on platform, category, and collaboration status.
+- KOL profile.
+- Follower count.
+- Engagement rate.
+- Content category.
+- Collaboration history.
+- Collaboration status.
+- Campaign assignment.
+- Add and select KOLs for collaboration.
+
+**KOL Selection and Display Requirements:**
+
+Do not hardcode example KOL names such as Jessica Tan, Kevin Wijaya, or Sarah Lim into the KOL Management interface.
+
+The KOL profiles displayed in the main KOL Management list must be based on KOLs that users have actually selected, added, or chosen to collaborate with.
+
+Users must be able to:
+
+- Add KOL profiles they want to collaborate with.
+- Search and discover potential KOLs based on their campaign objectives and target audience.
+- Review KOL profiles and relevant performance information before making a selection.
+- Select the KOLs they want to collaborate with.
+- Assign selected KOLs to specific campaigns.
+- Manage their collaboration status and progress.
+
+If external KOL data sources or integrations are unavailable, allow users to manually add KOL information.
+
+Any sample KOL data used for demonstration must be clearly identified as demo data and must not be presented as actual selected collaborators.
+
+KOL recommendations generated by AI should only serve as suggestions. They must not automatically appear as selected collaborators or be assigned to campaigns without the user's confirmation.
+
+KOL collaboration statuses must include:
+
+- Pending.
+- In Progress.
+- Completed.
+
+Allow users to select KOLs based on campaign objectives and audience segmentation.
+
+Provide a KOL recommendation feature powered by AI.
+
+The KOL Management interface must display a clear list of selected KOL profiles, profile images, usernames, follower counts, and collaboration statuses.
+
+Include a simple performance overview within the KOL Management page, following the provided third reference design.
+
+Make KOL selection and management straightforward. Users should be able to view relevant KOL information and assign selected KOLs to campaigns without repeating information.
+
+The main KOL Management page should prioritize the KOLs users have chosen to collaborate with, rather than displaying predetermined or unrelated KOL profiles.
+
+If users have not selected or added any KOLs yet, display a helpful empty state that allows them to discover, search for, or add potential KOL collaborators.
+
+### E. Content Calendar & Scheduling
+
+Develop an interactive content calendar that follows the second reference design.
+
+The calendar must include:
+
+- Monthly view.
+- Weekly view.
+- List view.
+- Content publishing dates.
+- Content platforms.
+- Content formats.
+- Publication status.
+- Content descriptions.
+- Content deadlines.
+
+Content statuses include:
+
+- Draft.
+- Scheduled.
+- Published.
+- Needs Revision.
+
+Users must be able to add, edit, delete, and reschedule content.
+
+Provide automatic reminder notifications before content production deadlines and publication schedules.
+
+The calendar must be connected to the dashboard so that scheduled content can automatically appear in Today's Schedule and upcoming activities.
+
+Content planning should be integrated with campaign management so users can organize their content based on previously established campaign objectives.
+
+### F. Campaign Analytics & Evaluation
+
+Develop a campaign performance monitoring and evaluation feature.
+
+Display important campaign metrics, including:
+
+- Reach.
+- Impressions.
+- Likes.
+- Comments.
+- Shares.
+- Saves.
+- Engagement rate.
+- Follower growth.
+- Content performance.
+- KOL performance.
+
+Provide interactive charts and performance summaries.
+
+Allow users to filter analytics by campaign, platform, content type, and date range.
+
+The campaign evaluation process must include:
+
+- Collect actual campaign performance metrics.
+- Compare actual results with predetermined KPIs.
+- Identify achieved and unachieved targets.
+- Evaluate content performance.
+- Evaluate KOL contribution.
+- Identify campaign strengths and weaknesses.
+- Generate recommendations for future campaigns.
+
+Provide a visual campaign evaluation report that can be reviewed by users.
+
+The Analytics section should follow the clean visual presentation of the provided reference design, including performance cards and charts.
+
+Campaign Analytics and Campaign Evaluation should be integrated into one main section rather than creating unnecessarily separate modules.
+
+Users should be able to monitor campaign performance and access evaluation results in one organized place.
+
+### G. AI Agent — Creatifies Assistant
+
+Develop an AI-powered assistant that acts as a digital campaign strategist.
+
+The AI Agent should help users:
+
+- Develop campaign ideas.
+- Determine campaign objectives.
+- Recommend audience segmentation.
+- Generate audience personas.
+- Recommend suitable KOL categories.
+- Generate content ideas.
+- Suggest captions and hashtags.
+- Analyze campaign performance.
+- Identify campaign weaknesses.
+- Provide strategic recommendations.
+- Generate campaign evaluation summaries.
+
+Create a conversational chat interface where users can ask questions and receive contextual answers.
+
+The AI assistant must consider campaign information already stored in the application when generating recommendations.
+
+Create relevant AI assistance actions for:
+
+- Campaign Strategy.
+- Audience Insight.
+- KOL Recommendation.
+- Content Ideas.
+- Campaign Evaluation.
+
+AI responses should be structured, relevant, practical, and easy to understand.
+
+Keep AI assistance focused on the main campaign management activities rather than introducing too many unrelated functions.
+
+The AI Assistant must remain optional. Users should still be able to complete the main campaign management process manually without being required to use AI.
+
+## 5. USER FLOW / APPLICATION WORKFLOW
+
+Follow the workflow below as the primary campaign management process. The uploaded CREATIFIES flowchart is the main reference for this workflow.
+
+**START**
+
+**Step 1: Campaign Objective and KPI**
+
+- User determines campaign objectives.
+- User establishes measurable campaign KPIs.
+
+**Step 2: Audience Segmentation**
+
+- User identifies target audience.
+- User determines demographics, interests, behavior, and audience personas.
+
+**Step 3: KOL Selection Decision**
+
+The system asks whether the campaign requires KOL collaboration.
+
+If YES:
+
+- Discover or search for potential KOLs based on campaign objectives and audience segmentation.
+- Review available KOL profiles and relevant information.
+- Select the KOLs the user genuinely wants to collaborate with.
+- Confirm the selected KOLs.
+- Save selected KOL information.
+- Attach confirmed KOLs to the campaign.
+
+If NO:
+
+- Continue directly to content planning.
+
+Important: KOL recommendations are not automatically treated as selected collaborators. Only KOLs explicitly selected or added and confirmed by the user can appear as assigned collaborators in the campaign.
+
+**Step 4: Content Planning**
+
+- Develop content ideas.
+- Select social media platforms.
+- Determine content formats.
+- Create publishing schedules.
+- Assign tasks and monitor team progress.
+
+**Step 5: Content Production**
+
+- Prepare content according to the campaign plan.
+
+**Step 6: Automatic Reminder**
+
+- The system sends reminders before production deadlines and publication schedules.
+
+**Step 7: Publication Status Decision**
+
+If NOT READY:
+
+- Return to the revision and rescheduling process.
+- Update content status and schedule.
+- Continue content production.
+
+If READY:
+
+- Mark content as published.
+- Record actual post-publication metrics.
+
+**Step 8: Campaign Performance Analysis**
+
+- Collect actual campaign metrics.
+- Compare actual results with campaign targets.
+
+**Step 9: Campaign Evaluation**
+
+- Generate a visual performance recap.
+- Evaluate content and KOL contributions.
+- Identify campaign achievements and weaknesses.
+- Provide recommendations for future campaigns.
+
+**END**
+
+Ensure that this workflow is represented logically in the application and that users can navigate between the related features.
+
+Each step must be connected to the relevant application feature.
+
+Users should not need to enter the same information repeatedly when moving between campaign planning, content scheduling, KOL management, and analytics.
+
+Provide clear navigation and guidance so users understand what to do at each stage of the campaign process.
+
+## 6. UI/UX DESIGN REQUIREMENTS
+
+Use the uploaded reference images as the primary visual design inspiration.
+
+The visual identity must follow the CREATIFIES branding.
+
+### Design Direction
+
+- Modern and elegant.
+- Minimalist but professional.
+- Friendly and easy to navigate.
+- Premium digital marketing dashboard aesthetic.
+- Clean typography and organized layouts.
+- Rounded cards and subtle shadows.
+- Consistent spacing and visual hierarchy.
+
+### Color Palette
+
+Use the following colors as the official CREATIFIES color palette:
+
+- Dark Chocolate: #2D120D
+- Cream: #FFF8CA
+- Light Blue: #CDE3E8
+- Burgundy: #6B0B0C
+
+Color usage guidelines:
+
+- Dark Chocolate (#2D120D): Use for dark backgrounds, text accents, and elements that require strong contrast.
+- Cream (#FFF8CA): Use as the primary background color and main surface color.
+- Light Blue (#CDE3E8): Use as a secondary accent for cards, supporting sections, and visual highlights.
+- Burgundy (#6B0B0C): Use as the primary brand accent for buttons, active navigation, important indicators, and interactive elements.
+
+Maintain a balanced combination of these four colors throughout the application.
+
+Do not introduce the previous color palette or unrelated colors that conflict with the official CREATIFIES branding.
+
+Ensure sufficient contrast between text, backgrounds, buttons, and interactive elements so the application remains readable and accessible.
+
+### Logo and Branding
+
+Use the uploaded CREATIFIES logo as the brand reference.
+
+Maintain the circular C-shaped symbol and the existing brand identity.
+
+Display the CREATIFIES logo consistently on the splash screen, login page, navigation header, and other relevant interfaces.
+
+### Main Navigation
+
+Create a bottom navigation bar with four main sections:
+
+1. Home.
+2. Calendar.
+3. KOL.
+4. Analytics.
+
+The AI Assistant must remain accessible through a clearly identifiable interface element, such as an assistant icon or dashboard shortcut, without adding an unnecessary fifth navigation item.
+
+Other features such as Campaign Management, Audience Segmentation, and User Settings can be accessed through the dashboard or additional navigation menus.
+
+Ensure that the navigation structure remains simple and consistent across all application pages.
+
+### Reference Screens
+
+Follow the uploaded application mockup for:
+
+**Reference 1 — Home Dashboard**
+
+- CREATIFIES branding and header.
+- Personalized welcome message.
+- Today's Schedule.
+- Your Tasks.
+- Performance Overview.
+- Bottom navigation.
+
+**Reference 2 — Content Calendar**
+
+- Content Calendar heading.
+- Month, Week, and List view.
+- Monthly calendar layout.
+- Content publication indicators.
+- Upcoming Content list.
+- Content status labels.
+- Add Content button.
+
+**Reference 3 — KOL Management**
+
+- KOL Management heading.
+- KOL search functionality.
+- Collaboration status filters.
+- KOL profile list.
+- Follower information.
+- Collaboration status indicators.
+- Content Performance overview.
+
+The KOL profiles displayed in Reference 3 should be treated as visual layout examples only. Do not permanently use Jessica Tan, Kevin Wijaya, Sarah Lim, or other predetermined names as the actual KOL records.
+
+The actual KOL list must be dynamically populated based on the KOLs selected or added by the user.
+
+Do not simply copy the reference images as static screens. Recreate their visual style in functional application components.
+
+Maintain the same design language, color palette, typography, card styles, rounded corners, and navigation structure across all pages.
+
+Do not introduce unnecessary interface elements that make the application visually crowded or complicated.
+
+The three reference screens must serve as the primary visual direction for their respective application pages.
+
+## 7. USER EXPERIENCE & FEATURE SIMPLICITY REQUIREMENTS
+
+The main purpose of CREATIFIES is to simplify digital campaign management by bringing essential campaign activities into one integrated application.
+
+The application must be easy to understand and use, even for users who are not familiar with complex digital marketing tools.
+
+### Core Principles
+
+- Keep the application simple, intuitive, and user-friendly.
+- Prioritize essential features that directly support the campaign management workflow.
+- Avoid unnecessary features, excessive menus, complicated settings, and redundant functions.
+- Do not create separate pages for functions that can logically be combined.
+- Organize features according to the user's actual workflow, so users always understand what to do next.
+- Use clear labels, straightforward instructions, and recognizable buttons.
+- Minimize repetitive data entry by automatically sharing relevant information between connected features.
+- Automatically display relevant campaign information, content schedules, tasks, and performance data wherever needed.
+- Provide simple guidance when users create campaigns, define audiences, select KOLs, and schedule content.
+- Use automation to reduce manual work wherever appropriate.
+- Make AI assistance optional and supportive rather than mandatory.
+
+### Feature Integration
+
+Ensure that all main features work together as one connected system.
+
+For example:
+
+- Campaign objectives and KPIs should be connected to audience segmentation.
+- Audience segmentation should support KOL selection and content planning.
+- Selected KOL information should automatically appear in the relevant campaign.
+- Content schedules should automatically appear in the dashboard.
+- Content publication statuses should be reflected in the calendar.
+- Published content performance should contribute to campaign analytics and evaluation.
+- KOL performance should be connected to the campaigns they are assigned to.
+- Only confirmed KOL selections should be recorded as campaign collaborators.
+
+Users should not have to enter the same information multiple times or navigate through unnecessary steps to complete a task.
+
+### Navigation & Interaction
+
+Make every page and interaction easy to understand.
+
+Users must be able to identify:
+
+- Where they are in the application.
+- What information they need to provide.
+- What actions they can perform.
+- What the next step should be.
+
+Avoid overwhelming users with too many options at once.
+
+Display relevant information and actions based on the current task.
+
+Use simple forms with only the necessary input fields. Where possible, provide sensible defaults, optional fields, and clear explanations.
+
+Do not force users to complete optional information when it is not necessary for the current process.
+
+Use clear confirmation messages when users save, update, delete, or complete an action.
+
+Provide helpful empty states when no campaign, content, or KOL information is available. Explain what users can do next instead of displaying an empty or confusing page.
+
+For KOL Management specifically, when users have not selected any KOLs, provide a clear option to discover or add potential collaborators. Do not fill the main selected-KOL list with predetermined names just to make the page look populated.
+
+The overall experience should feel like having one integrated digital campaign management workspace, rather than using multiple complicated tools within a single application.
+
+**Core Principle: Every feature must make the user's work easier, faster, and more organized. If a feature does not provide meaningful value or makes the application unnecessarily complicated, do not include it.**
+
+## 8. TECHNICAL REQUIREMENTS
+
+Build a responsive, mobile-first application.
+
+Preferred technology stack:
+
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Modern reusable UI components.
+- Firebase or another suitable backend for authentication and data persistence.
+- Gemini API for AI-powered features.
+
+Technical requirements:
+
+- Use a clean and scalable project structure.
+- Create reusable components.
+- Implement functional navigation.
+- Implement CRUD operations for campaigns, content, and KOL records.
+- Use persistent storage where backend configuration is available.
+- Use realistic demo data for the prototype.
+- Include loading states, empty states, and error handling.
+- Ensure the interface works on mobile and desktop screens.
+- Keep the design consistent across all pages.
+- Do not expose API keys or sensitive credentials in frontend code.
+
+If an external API or backend requires credentials, provide a clear configuration structure and a functional demo fallback.
+
+Ensure that data entered into one feature can be accessed and used by other relevant features.
+
+KOL records must support adding, editing, selecting, assigning, and managing collaborators. Maintain the distinction between suggested KOLs, manually added KOLs, and confirmed campaign collaborators.
+
+Avoid unnecessary technical complexity that does not contribute to the application's core functionality.
+
+## 9. AI FUNCTIONALITY
+
+Integrate Gemini AI to power the Creatifies Assistant.
+
+The AI Agent should understand the context of the user's campaigns and provide relevant recommendations.
+
+Create separate AI assistance actions for:
+
+- Campaign Strategy.
+- Audience Insight.
+- KOL Recommendation.
+- Content Ideas.
+- Campaign Evaluation.
+
+AI responses should be structured, relevant, practical, and easy to understand.
+
+The AI assistant must use available campaign information to provide contextual recommendations rather than generating unrelated or generic responses.
+
+AI-generated suggestions should help users make decisions more easily, not create additional complicated processes.
+
+For KOL recommendations, AI should consider campaign objectives, audience segmentation, content niche, platform suitability, and available KOL profile information.
+
+AI recommendations must remain suggestions until the user explicitly selects and confirms the KOLs they want to collaborate with.
+
+Do not automatically add recommended KOLs to a campaign or mark them as collaborators without user confirmation.
+
+## 10. EXPECTED OUTPUT
+
+Build CREATIFIES as a complete, interactive, mobile-first campaign management application prototype.
+
+The final application must include:
+
+- A professional splash screen.
+- Login and registration interfaces.
+- A functional personalized dashboard.
+- Campaign management.
+- Audience segmentation.
+- KOL management.
+- Content calendar and scheduling.
+- Campaign analytics.
+- Campaign evaluation.
+- AI Agent assistant.
+- User profile and settings.
+
+All main navigation elements and important buttons must have working interactions.
+
+Use realistic sample data to demonstrate the application.
+
+Prioritize functionality, usability, consistency, and visual quality.
+
+The final application should provide a simple and integrated experience where users can manage their campaign activities from planning to evaluation without unnecessary complexity.
+
+### IMPORTANT
+
+- Do not create a static landing page.
+- Do not leave navigation buttons without functionality.
+- Do not create disconnected pages.
+- Ensure that information entered in one feature can be used by related features.
+- Do not fabricate real social media analytics or successful account connections.
+- Build the application incrementally while maintaining a consistent design system.
+- Follow the uploaded UI reference images as the primary visual direction.
+- Follow the uploaded flowchart as the primary campaign workflow reference.
+- Avoid adding unnecessary features outside the main purpose of the application.
+- Do not overcrowd the dashboard or navigation with excessive functions.
+- Every feature must have a clear purpose and connection to the campaign management process.
+- Do not make the application complicated just to increase the number of features.
+- Prioritize a smooth user experience over feature quantity.
+- Avoid repetitive input processes and unnecessary navigation.
+- Ensure users can understand how to use the application without requiring extensive instructions.
+- Keep all main processes connected within one application.
+- Do not hardcode predetermined KOL names into the actual selected-collaborator list.
+- Ensure that users have control over which KOLs are selected and assigned to their campaigns.
+- Clearly distinguish AI recommendations from KOLs that users have actually chosen to collaborate with.
+- Ensure the KOL Management page reflects the user's actual selections and collaboration records.
+
+Start by creating the complete application structure and the main dashboard, then implement the remaining features and connect them into one cohesive application.
+
+The final result should feel like a professional digital campaign management product that is simple to use, efficient, visually consistent, and ready for further development and testing.
+
+Jangan memakai Gemini APl atau fitur Al di dalam website.
+Website ini akan di-deploy ke Vercel sebagai web statis. Pastikan: 1. Di package.json, esbuild memakai versi 10.28.0 agar cocok dengan Vite. 2. Buat file .npmrc berisi legacy-peer-deps=true. 3. Tidak memakai server (tanpa server.ts atau Express). Build cukup dengan vite build, hasilnya di folder dist. 4. npm run build berhasil tanpa error.
